@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fintech Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="assets/shared-header.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Modern financing for growing businesses</h1>
+            <p>Unlock working capital, optimize payables and receivables, and streamline operations with a simple onboarding experience.</p>
+            <div class="cta-row">
+              <a class="button button-primary" href="onboarding.html">Start Here</a>
+              <a class="button button-secondary" href="working-capital.html">Analyze Working Capital</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="card shadow">
+              <div class="stat">
+                <div class="stat-label">Available Credit</div>
+                <div class="stat-value">$250,000</div>
+              </div>
+              <div class="divider"></div>
+              <div class="stat">
+                <div class="stat-label">Avg. Pay Terms</div>
+                <div class="stat-value">Net 45</div>
+              </div>
+              <div class="divider"></div>
+              <div class="stat">
+                <div class="stat-label">Suppliers Enrolled</div>
+                <div class="stat-value">128</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <div class="feature-content">
+              <h3>Working Capital Analysis</h3>
+              <p>Get detailed insights into your cash conversion cycle and working capital efficiency. Analyze your company's financial health with our advanced analytics tool.</p>
+              <a href="working-capital.html" class="button button-primary">Launch Tool</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Acme Fintech • <a href="admin.html">Admin Portal</a></p>
+      </div>
+    </footer>
+
+    <script src="assets/shared-header.js"></script>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+  </html>

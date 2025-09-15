@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Capital Snapshot - Financial Analysis Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/working-capital.css">
+    <link rel="stylesheet" href="../assets/shared-header.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="page-header-content">
+                <h1><i class="fas fa-chart-line"></i> Working Capital Snapshot</h1>
+                <p>Analyze your company's cash conversion cycle and working capital efficiency</p>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section" id="inputSection">
+                <div class="input-container">
+                    <h2>Get Started</h2>
+                    <p>Enter your company's ticker symbol or provide balance sheet data manually</p>
+                    
+                    <!-- Ticker Input -->
+                    <div class="input-method">
+                        <h3><i class="fas fa-search"></i> Public Company Analysis</h3>
+                        <div class="ticker-input-group">
+                            <input type="text" id="tickerInput" placeholder="Enter ticker symbol (e.g., AAPL, MSFT, GOOGL)" class="ticker-input">
+                            <button id="fetchTickerData" class="btn btn-primary">
+                                <i class="fas fa-download"></i> Fetch Data
+                            </button>
+                        </div>
+                        <div class="loading" id="tickerLoading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Fetching company data...
+                        </div>
+                    </div>
+
+                    <!-- Manual Input -->
+                    <div class="input-method">
+                        <h3><i class="fas fa-edit"></i> Manual Data Entry</h3>
+                        <form id="manualDataForm" class="manual-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="companyName">Company Name</label>
+                                    <input type="text" id="companyName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="industry">Industry</label>
+                                    <select id="industry" required>
+                                        <option value="">Select Industry</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="retail">Retail</option>
+                                        <option value="manufacturing">Manufacturing</option>
+                                        <option value="healthcare">Healthcare</option>
+                                        <option value="financial">Financial Services</option>
+                                        <option value="energy">Energy</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Balance Sheet Data</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="inventory">Inventory ($)</label>
+                                        <input type="number" id="inventory" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="accountsReceivable">Accounts Receivable ($)</label>
+                                        <input type="number" id="accountsReceivable" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="accountsPayable">Accounts Payable ($)</label>
+                                        <input type="number" id="accountsPayable" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="revenue">Annual Revenue ($)</label>
+                                        <input type="number" id="revenue" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="costOfGoodsSold">Cost of Goods Sold ($)</label>
+                                        <input type="number" id="costOfGoodsSold" step="0.01" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h4>Time Period</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="timePeriod">Analysis Period</label>
+                                        <select id="timePeriod" required>
+                                            <option value="monthly">Monthly</option>
+                                            <option value="quarterly">Quarterly</option>
+                                            <option value="semi-annual">Semi-Annual</option>
+                                            <option value="annual" selected>Annual</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-calculator"></i> Generate Analysis
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Section -->
+            <section class="report-section" id="reportSection" style="display: none;">
+                <div class="report-container">
+                    <!-- Company Header -->
+                    <div class="company-header" id="companyHeader">
+                        <div class="company-logo" id="companyLogo">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="company-info">
+                            <h2 id="companyNameDisplay"></h2>
+                            <p id="companyDescription"></p>
+                            <div class="company-details">
+                                <span class="industry" id="companyIndustry"></span>
+                                <span class="credit-rating" id="creditRating"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h3>Cash Conversion Cycle</h3>
+                            <div class="metric-value" id="cashConversionCycle">-</div>
+                            <div class="metric-label">Days</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Days Sales Outstanding</h3>
+                            <div class="metric-value" id="daysSalesOutstanding">-</div>
+                            <div class="metric-label">Days</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Days Inventory Outstanding</h3>
+                            <div class="metric-value" id="daysInventoryOutstanding">-</div>
+                            <div class="metric-label">Days</div>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Days Payable Outstanding</h3>
+                            <div class="metric-value" id="daysPayableOutstanding">-</div>
+                            <div class="metric-label">Days</div>
+                        </div>
+                    </div>
+
+                    <!-- Visualizations -->
+                    <div class="charts-section">
+                        <div class="chart-container">
+                            <h3>Working Capital Metrics (Days)</h3>
+                            <canvas id="cccChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Peer Group Comparison</h3>
+                            <canvas id="peerChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Summary -->
+                    <div class="analysis-summary">
+                        <h3>Analysis Summary</h3>
+                        <div class="summary-content" id="analysisSummary">
+                            <!-- Dynamic content will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Peer Comparison Table -->
+                    <div class="peer-comparison">
+                        <h3>Industry Benchmark Comparison</h3>
+                        <div class="comparison-table" id="peerComparisonTable">
+                            <!-- Dynamic table will be inserted here -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="newAnalysis" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i> New Analysis
+                        </button>
+                        <button id="exportReport" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Working Capital Snapshot. Financial analysis tool for working capital optimization.</p>
+        </footer>
+    </div>
+
+    <script src="../assets/shared-header.js"></script>
+    <script src="../assets/working-capital.js?v=2"></script>
+</body>
+</html>

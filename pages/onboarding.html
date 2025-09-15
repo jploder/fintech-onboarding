@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Onboarding • Acme Fintech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="../assets/shared-header.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <main>
+      <section class="onboarding">
+        <div class="container">
+          <div class="card onboarding-card">
+            <div class="onboarding-header">
+              <h1>Get started</h1>
+              <div class="progress">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+              </div>
+              <div class="progress-meta">
+                <span id="progressLabel">Step 1 of 3</span>
+                <span id="progressRemaining" class="muted">2 steps remaining</span>
+              </div>
+            </div>
+            <div id="stepContainer"></div>
+            <div class="onboarding-actions">
+              <button id="backBtn" class="button button-secondary" disabled>Back</button>
+              <div class="spacer"></div>
+              <button id="nextBtn" class="button button-primary" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../assets/shared-header.js"></script>
+    <script src="../assets/data.js?v=3"></script>
+    <script src="../assets/onboarding.js?v=3"></script>
+  </body>
+  </html>

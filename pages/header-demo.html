@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Header Demo - Acme Fintech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="../assets/shared-header.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <h1>Unified Header System</h1>
+                    <p>Experience seamless navigation across the entire Acme Fintech platform with our new unified header system.</p>
+                    <div class="cta-row">
+                        <a class="button button-primary" href="index.html">Home</a>
+                        <a class="button button-secondary" href="onboarding.html">Onboarding</a>
+                        <a class="button button-secondary" href="working-capital.html">Working Capital</a>
+                        <a class="button button-secondary" href="admin.html">Admin</a>
+                    </div>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="card shadow">
+                        <h3 style="margin: 0 0 1rem 0; color: var(--text);">Header Features</h3>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <i class="fas fa-mobile-alt" style="color: var(--brand); margin-right: 8px;"></i>
+                                <span>Responsive Design</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-bolt" style="color: var(--brand); margin-right: 8px;"></i>
+                                <span>Fast Navigation</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-palette" style="color: var(--brand); margin-right: 8px;"></i>
+                                <span>Consistent Branding</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-universal-access" style="color: var(--brand); margin-right: 8px;"></i>
+                                <span>Accessibility</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-content">
+                        <h3>Consistent Navigation</h3>
+                        <p>All applications now share the same header design with consistent navigation, branding, and user experience across the entire platform.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-content">
+                        <h3>Mobile-First Design</h3>
+                        <p>The header automatically adapts to different screen sizes with a collapsible mobile menu and touch-friendly navigation elements.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-content">
+                        <h3>Performance Optimized</h3>
+                        <p>Built with modern web standards, the header loads quickly and provides smooth animations and transitions for an enhanced user experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© <span id="year"></span> Acme Fintech • Unified Header System Demo</p>
+        </div>
+    </footer>
+
+    <script src="../assets/shared-header.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+
+    <style>
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .button-secondary {
+            background: var(--elev);
+            border-color: var(--border);
+        }
+        
+        .button-secondary:hover {
+            background: var(--panel);
+            border-color: var(--brand);
+        }
+    </style>
+</body>
+</html>

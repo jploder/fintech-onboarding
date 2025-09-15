@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Portal • Acme Fintech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/styles.css" />
+    <link rel="stylesheet" href="../assets/shared-header.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <main>
+      <section class="admin">
+        <div class="container">
+          <div class="card">
+            <h1>Admin: Onboarding Paths</h1>
+            <p class="muted">Configure which steps and options are shown based on a user's persona (Step 1 answer).</p>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="personaSelect">Persona</label>
+                <select id="personaSelect"></select>
+              </div>
+
+              <div class="form-row">
+                <label>Include Steps</label>
+                <div class="checkbox-row">
+                  <label><input type="checkbox" id="includeStep2" checked> Step 2: Goals</label>
+                </div>
+                <div class="checkbox-row">
+                  <label><input type="checkbox" id="includeStep3" checked> Step 3: Industry</label>
+                </div>
+                <div class="checkbox-row">
+                  <label><input type="checkbox" id="includeStep4" checked> Step 4: COGS</label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label for="goalsSelect">Step 2 Options (Goals)</label>
+                <select id="goalsSelect" multiple></select>
+                <small class="muted">Hold Cmd/Ctrl to select multiple.</small>
+              </div>
+
+              <div class="form-row">
+                <label for="industriesSelect">Step 3 Options (Industry)</label>
+                <select id="industriesSelect" multiple></select>
+                <small class="muted">Hold Cmd/Ctrl to select multiple.</small>
+              </div>
+
+              <div class="form-row">
+                <label for="cogsSelect">Step 4 Options (COGS)</label>
+                <select id="cogsSelect" multiple></select>
+                <small class="muted">Hold Cmd/Ctrl to select multiple.</small>
+              </div>
+
+              <div class="form-actions">
+                <button id="saveBtn" class="button button-primary">Save</button>
+                <button id="resetBtn" class="button button-secondary">Reset to defaults</button>
+              </div>
+            </div>
+
+            <h2 style="margin-top:24px;">Custom Steps</h2>
+            <p class="muted">Create additional steps that appear after the core steps. Each step has a title, selection type, and up to 10 options.</p>
+
+            <div class="custom-steps">
+              <div class="custom-list">
+                <div class="list-head">
+                  <div class="list-title">Steps</div>
+                  <button id="addStepBtn" class="button button-primary">+ Add Step</button>
+                </div>
+                <div id="customStepsList" class="steps-list"></div>
+              </div>
+
+              <div class="custom-editor">
+                <div class="form-grid">
+                  <div class="form-row">
+                    <label for="stepTitle">Title</label>
+                    <input id="stepTitle" type="text" placeholder="e.g., What is your annual revenue?" maxlength="140" />
+                  </div>
+                  <div class="form-row">
+                    <label for="stepType">Selection Type</label>
+                    <select id="stepType">
+                      <option value="single">Single select</option>
+                      <option value="multi">Multi select</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label for="assignedPersonas">Assign to Personas</label>
+                    <select id="assignedPersonas" multiple>
+                      <option value="Buyer">Buyer</option>
+                      <option value="Supplier">Supplier</option>
+                      <option value="Funder">Funder</option>
+                      <option value="Reseller">Reseller</option>
+                    </select>
+                    <small class="muted">Hold Cmd/Ctrl to select multiple personas. This step will only appear for selected personas.</small>
+                  </div>
+                  <div class="form-row checkbox-row">
+                    <label><input id="stepEnabled" type="checkbox" checked /> Enabled</label>
+                  </div>
+                  <div class="form-row">
+                    <label>Options (max 10)</label>
+                    <div id="optionsList" class="options-list"></div>
+                    <div class="form-actions">
+                      <button id="addOptionBtn" class="button button-secondary">+ Add Option</button>
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button id="saveStepBtn" class="button button-primary">Save Step</button>
+                    <button id="deleteStepBtn" class="button button-secondary">Delete Step</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2>Current Config</h2>
+            <pre id="configPreview" class="code-block"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="../assets/shared-header.js"></script>
+    <script src="../assets/data.js?v=3"></script>
+    <script src="../assets/admin.js?v=3"></script>
+  </body>
+  </html>

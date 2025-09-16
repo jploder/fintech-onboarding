@@ -10,6 +10,7 @@ class WorkingCapitalApp {
     init() {
         this.bindEvents();
         this.loadPeerData();
+        this.lazyLoadFontAwesome();
     }
 
     bindEvents() {
@@ -86,9 +87,18 @@ class WorkingCapitalApp {
             const edgarData = await this.fetchEdgarData(ticker);
             if (edgarData && edgarData.metrics) {
                 console.log(`✅ Fetched real EDGAR data for ${ticker}`);
+
+                // Store additional metadata for enhanced display
+                this.currentCompanyData = {
+                    calculatedMetrics: edgarData.calculatedMetrics || {},
+                    dataQuality: edgarData.dataQuality || {},
+                    companyName: edgarData.companyName || ticker,
+                    logoUrl: edgarData.logoUrl || null
+                };
+
                 return { ...edgarData.metrics, source: 'edgar' };
             }
-            
+
             // Fallback to mock data if EDGAR fails
             console.log(`⚠️ EDGAR data not available for ${ticker}, using mock data`);
             return { ...this.getMockFinancialData(ticker), source: 'mock' };
@@ -210,6 +220,9 @@ class WorkingCapitalApp {
         document.getElementById('reportSection').style.display = 'block';
         document.getElementById('reportSection').classList.add('fade-in');
         
+        // Add tooltips after DOM is updated
+        setTimeout(() => this.addTooltips(), 100);
+        
         // Scroll to report
         document.getElementById('reportSection').scrollIntoView({ behavior: 'smooth' });
 
@@ -241,66 +254,126 @@ class WorkingCapitalApp {
     }
 
     updateCompanyHeader() {
-        document.getElementById('companyNameDisplay').textContent = this.currentData.name;
+        // Update company name - use enhanced data if available
+        const displayName = this.currentCompanyData?.companyName || this.currentData.name;
+        document.getElementById('companyNameDisplay').textContent = displayName;
         document.getElementById('companyDescription').textContent = this.currentData.description;
         document.getElementById('companyIndustry').textContent = this.currentData.industry;
-        
-        // Show data source and credit rating
-        const dataSource = this.currentData.dataSource === 'edgar' ? 'Real EDGAR Data' : 'Mock Data';
+
+        // Build labeled meta items for cleaner layout
+        const isEdgar = this.currentData.dataSource === 'edgar';
+        const dataSourceText = isEdgar ? 'Real EDGAR Data' : 'Mock Data';
         const creditRating = this.currentData.creditRating;
-        document.getElementById('creditRating').innerHTML = `
-            <span class="data-source ${this.currentData.dataSource === 'edgar' ? 'real-data' : 'mock-data'}">
-                📊 ${dataSource}
-            </span>
-            <span class="credit-rating">Credit Rating: ${creditRating}</span>
-        `;
-        
-        // Update logo (in a real app, you'd fetch the actual logo)
+        const quality = this.currentCompanyData?.dataQuality;
+        const dataQualityText = quality
+            ? `${quality.status.toUpperCase()} (${quality.score}%)`
+            : (isEdgar ? 'HIGH (100%)' : 'MEDIUM (70%)');
+
+        const metaHtml = `
+            <div class="company-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Company Category</div>
+                    <div class="meta-value pill">${this.currentData.industry || 'other'}</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Data Source</div>
+                    <div class="meta-value pill data-source ${isEdgar ? 'real-data' : 'mock-data'}">${dataSourceText}</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Credit Rating</div>
+                    <div class="meta-value pill">${creditRating}</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Data Quality</div>
+                    <div class="meta-value pill ${quality ? quality.status : (isEdgar ? 'quality-high' : 'quality-medium')}">
+                        ${dataQualityText}
+                    </div>
+                </div>
+            </div>`;
+
+        document.getElementById('creditRating').innerHTML = metaHtml;
+
+        // Update logo - use real company logo if available
         const logo = document.getElementById('companyLogo');
-        logo.innerHTML = `<i class="fas fa-building"></i>`;
+        if (this.currentCompanyData?.logoUrl) {
+            logo.innerHTML = `
+                <img src="${this.currentCompanyData.logoUrl}"
+                     alt="${displayName} logo"
+                     class="company-logo-img"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-fallback" style="display: none;">
+                    <i class="fas fa-building"></i>
+                </div>
+            `;
+        } else {
+            logo.innerHTML = `<i class="fas fa-building"></i>`;
+        }
     }
 
     updateMetrics(metrics) {
-        document.getElementById('cashConversionCycle').textContent = metrics.cashConversionCycle;
-        document.getElementById('daysSalesOutstanding').textContent = metrics.daysSalesOutstanding;
-        document.getElementById('daysInventoryOutstanding').textContent = metrics.daysInventoryOutstanding;
-        document.getElementById('daysPayableOutstanding').textContent = metrics.daysPayableOutstanding;
+        // Use enhanced metrics from backend if available
+        if (this.currentCompanyData && this.currentCompanyData.calculatedMetrics) {
+            const calc = this.currentCompanyData.calculatedMetrics;
+            document.getElementById('cashConversionCycle').textContent = `${calc.cashConversionCycle || 0} days`;
+            document.getElementById('daysSalesOutstanding').textContent = `${calc.dso || 0} days`;
+            document.getElementById('daysInventoryOutstanding').textContent = `${calc.dio || 0} days`;
+            document.getElementById('daysPayableOutstanding').textContent = `${calc.dpo || 0} days`;
 
-        // Add status indicators
-        this.addStatusIndicators(metrics);
+            // Display additional metrics if elements exist
+            this.displayEnhancedMetrics(calc);
+        } else {
+            // Fallback to provided metrics
+            document.getElementById('cashConversionCycle').textContent = metrics.cashConversionCycle;
+            document.getElementById('daysSalesOutstanding').textContent = metrics.daysSalesOutstanding;
+            document.getElementById('daysInventoryOutstanding').textContent = metrics.daysInventoryOutstanding;
+            document.getElementById('daysPayableOutstanding').textContent = metrics.daysPayableOutstanding;
+        }
+
+        // Metrics updated - no status styling needed
     }
 
-    addStatusIndicators(metrics) {
-        const cccElement = document.getElementById('cashConversionCycle');
-        const dsoElement = document.getElementById('daysSalesOutstanding');
-        const dioElement = document.getElementById('daysInventoryOutstanding');
-        const dpoElement = document.getElementById('daysPayableOutstanding');
+    displayEnhancedMetrics(calculatedMetrics) {
+        // Display working capital if element exists
+        const wcElement = document.getElementById('workingCapital');
+        if (wcElement && calculatedMetrics.workingCapital) {
+            const formatted = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(calculatedMetrics.workingCapital);
+            wcElement.textContent = formatted;
+        }
 
-        // Remove existing classes
-        [cccElement, dsoElement, dioElement, dpoElement].forEach(el => {
-            el.classList.remove('status-good', 'status-warning', 'status-poor');
+        // Display turnover ratios
+        const ratios = {
+            'inventoryTurnover': calculatedMetrics.inventoryTurnover,
+            'receivablesTurnover': calculatedMetrics.receivablesTurnover,
+            'payablesTurnover': calculatedMetrics.payablesTurnover
+        };
+
+        Object.entries(ratios).forEach(([id, value]) => {
+            const element = document.getElementById(id);
+            if (element && value > 0) {
+                element.textContent = `${value.toFixed(2)}x`;
+            }
         });
 
-        // Add status classes based on values
-        this.addStatusClass(cccElement, metrics.cashConversionCycle, [30, 60]);
-        this.addStatusClass(dsoElement, metrics.daysSalesOutstanding, [30, 60]);
-        this.addStatusClass(dioElement, metrics.daysInventoryOutstanding, [30, 90]);
-        this.addStatusClass(dpoElement, metrics.daysPayableOutstanding, [30, 60], true); // Higher is better for DPO
+        // No status badges - clean display only
     }
 
-    addStatusClass(element, value, thresholds, reverse = false) {
-        let status;
-        if (reverse) {
-            status = value >= thresholds[1] ? 'status-good' : value >= thresholds[0] ? 'status-warning' : 'status-poor';
-        } else {
-            status = value <= thresholds[0] ? 'status-good' : value <= thresholds[1] ? 'status-warning' : 'status-poor';
-        }
-        element.classList.add(status);
-    }
+    // Status functions removed - clean display without status styling
+
+    // addStatusClass function removed - no status styling needed
 
     createCharts(metrics) {
-        this.createCCCChart(metrics);
-        this.createPeerChart(metrics);
+        this.ensureChartJs().then(() => {
+            this.createCCCChart(metrics);
+            this.createTrendChart(metrics);
+            this.createPeerChart(metrics);
+        }).catch(() => {
+            // no-op if Chart.js fails to load
+        });
     }
 
     createCCCChart(metrics) {
@@ -368,6 +441,161 @@ class WorkingCapitalApp {
                 }
             }
         });
+    }
+
+    createTrendChart(metrics) {
+        const el = document.getElementById('trendChart');
+        if (!el) return;
+        const ctx = el.getContext('2d');
+
+        if (this.charts.trendChart) {
+            this.charts.trendChart.destroy();
+        }
+
+        // Mock recent periods: show current metric plus prior 3 periods smoothed
+        const recent = this.generateRecentCccSeries(metrics.cashConversionCycle);
+        this.charts.trendChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: recent.labels,
+                datasets: [{
+                    label: 'CCC (days)',
+                    data: recent.values,
+                    borderColor: '#0081BC',
+                    backgroundColor: 'rgba(0,129,188,0.15)',
+                    tension: 0.3,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Days' }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+
+    generateRecentCccSeries(currentCcc) {
+        const labels = ['T-3', 'T-2', 'T-1', 'T'];
+        const noise = [0.15, -0.1, 0.05];
+        const base = Math.max(-30, currentCcc); // clamp lower bound for visuals
+        const prev = noise.map((n, i) => Math.round(base * (1 + n)));
+        return { labels, values: [...prev, Math.round(currentCcc)] };
+    }
+
+    ensureChartJs() {
+        return new Promise((resolve, reject) => {
+            if (window.Chart) return resolve();
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+            script.async = true;
+            script.onload = () => resolve();
+            script.onerror = () => reject();
+            document.head.appendChild(script);
+        });
+    }
+
+    lazyLoadFontAwesome() {
+        // Only load Font Awesome if not already loaded
+        if (document.querySelector('link[href*="font-awesome"]')) return;
+        
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css';
+        link.media = 'print';
+        link.onload = () => {
+            link.media = 'all';
+        };
+        document.head.appendChild(link);
+    }
+
+    addTooltips() {
+        // Add tooltips to metric cards
+        const metricCards = document.querySelectorAll('.metric-card');
+        metricCards.forEach(card => {
+            const metricValue = card.querySelector('.metric-value');
+            const metricLabel = card.querySelector('.metric-label');
+            if (metricValue && metricLabel) {
+                const tooltip = this.createTooltip(this.getMetricTooltip(metricLabel.textContent));
+                card.style.position = 'relative';
+                card.appendChild(tooltip);
+                
+                // Add hover events
+                card.addEventListener('mouseenter', () => {
+                    tooltip.style.opacity = '1';
+                });
+                card.addEventListener('mouseleave', () => {
+                    tooltip.style.opacity = '0';
+                });
+            }
+        });
+
+        // Add tooltips to data source badges
+        const dataSources = document.querySelectorAll('.data-source');
+        dataSources.forEach(badge => {
+            const tooltip = this.createTooltip(this.getDataSourceTooltip(badge.textContent));
+            badge.style.position = 'relative';
+            badge.appendChild(tooltip);
+            
+            // Add hover events
+            badge.addEventListener('mouseenter', () => {
+                tooltip.style.opacity = '1';
+            });
+            badge.addEventListener('mouseleave', () => {
+                tooltip.style.opacity = '0';
+            });
+        });
+    }
+
+    createTooltip(text) {
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        tooltip.textContent = text;
+        tooltip.style.cssText = `
+            position: absolute;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        `;
+        return tooltip;
+    }
+
+    getMetricTooltip(metricName) {
+        const tooltips = {
+            'Days': 'Cash Conversion Cycle: Time from paying suppliers to collecting from customers. Lower is better.',
+            'Days Sales Outstanding': 'How long it takes to collect payment from customers. Lower is better.',
+            'Days Inventory Outstanding': 'How long inventory sits before being sold. Lower is better.',
+            'Days Payable Outstanding': 'How long you take to pay suppliers. Higher is better (free financing).'
+        };
+        return tooltips[metricName] || 'Financial metric for working capital analysis';
+    }
+
+    getDataSourceTooltip(sourceText) {
+        if (sourceText.includes('Real EDGAR')) {
+            return 'Data sourced from SEC EDGAR filings - official company financial statements';
+        } else if (sourceText.includes('Mock')) {
+            return 'Sample data for demonstration purposes';
+        }
+        return 'Financial data source information';
     }
 
     createPeerChart(metrics) {

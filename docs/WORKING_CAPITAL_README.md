@@ -97,13 +97,12 @@ For a company with:
 
 ### File Structure
 ```
-working-capital.html          # Main application page
+pages/working-capital.html    # Main application page
 assets/
 ├── working-capital.css       # Styling and responsive design
 └── working-capital.js        # Application logic and calculations
 tests/
 └── working-capital.test.js   # Unit tests for calculations
-demo.html                     # Demo and documentation page
 ```
 
 ### Key Classes and Methods
@@ -160,9 +159,9 @@ npm test tests/working-capital.test.js
 
 ## 🚀 Getting Started
 
-1. Open `working-capital.html` in a web browser
+1. Open `pages/working-capital.html` in a web browser
 2. Try the demo with sample ticker symbols (AAPL, MSFT, GOOGL)
-3. Or use manual entry with sample data provided in the demo
+3. Or use manual entry with sample data provided above
 4. Explore the generated reports and visualizations
 
 ## 📋 Sample Data for Testing

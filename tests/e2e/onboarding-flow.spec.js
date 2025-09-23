@@ -4,14 +4,14 @@ const { test, expect } = require('@playwright/test');
 test.describe('Onboarding Flow', () => {
   test.beforeEach(async ({ page }) => {
     // Clear localStorage before each test
-    await page.goto('/onboarding.html');
+    await page.goto('/pages/onboarding.html');
     await page.evaluate(() => localStorage.clear());
     await page.reload();
   });
 
   test('should complete onboarding flow for Buyer persona', async ({ page }) => {
     // Navigate to onboarding
-    await page.goto('/onboarding.html');
+    await page.goto('/pages/onboarding.html');
     
     // Step 1: Select persona
     await expect(page.locator('h2')).toContainText('How would you describe yourself?');
@@ -44,7 +44,7 @@ test.describe('Onboarding Flow', () => {
   });
 
   test('should complete onboarding flow for Supplier persona', async ({ page }) => {
-    await page.goto('/onboarding.html');
+    await page.goto('/pages/onboarding.html');
     
     // Select Supplier persona
     await page.locator('.card-option').filter({ hasText: 'Supplier' }).click();
@@ -63,7 +63,7 @@ test.describe('Onboarding Flow', () => {
   });
 
   test('should handle navigation between steps', async ({ page }) => {
-    await page.goto('/onboarding.html');
+    await page.goto('/pages/onboarding.html');
     
     // Select persona and go to next step
     await page.locator('.card-option').filter({ hasText: 'Buyer' }).click();
@@ -82,7 +82,7 @@ test.describe('Onboarding Flow', () => {
   });
 
   test('should update progress indicators correctly', async ({ page }) => {
-    await page.goto('/onboarding.html');
+    await page.goto('/pages/onboarding.html');
     
     // Initial state
     await expect(page.locator('#progressLabel')).toContainText('Step 1 of 3');
@@ -107,7 +107,7 @@ test.describe('Onboarding Flow', () => {
   });
 
   test('should handle keyboard navigation', async ({ page }) => {
-    await page.goto('/onboarding.html');
+    await page.goto('/pages/onboarding.html');
     
     // Focus first persona card
     await page.locator('.card-option').first().focus();
@@ -121,7 +121,7 @@ test.describe('Onboarding Flow', () => {
   });
 
   test('should validate required selections', async ({ page }) => {
-    await page.goto('/onboarding.html');
+    await page.goto('/pages/onboarding.html');
     
     // Try to proceed without selecting persona
     await expect(page.locator('#nextBtn')).toBeDisabled();

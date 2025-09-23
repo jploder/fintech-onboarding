@@ -4,13 +4,13 @@ const { test, expect } = require('@playwright/test');
 test.describe('Admin Management', () => {
   test.beforeEach(async ({ page }) => {
     // Clear localStorage and navigate to admin
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     await page.evaluate(() => localStorage.clear());
     await page.reload();
   });
 
   test('should load admin interface with default configuration', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Verify admin interface loads
     await expect(page.locator('h1')).toContainText('Admin: Onboarding Paths');
@@ -34,7 +34,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should configure persona-specific settings', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Select Supplier persona
     await page.locator('#personaSelect').selectOption('Supplier');
@@ -69,7 +69,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should reset configuration to defaults', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Modify some settings first
     await page.locator('#includeStep2').uncheck();
@@ -90,7 +90,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should add custom step', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add new custom step
     await page.locator('#addStepBtn').click();
@@ -122,7 +122,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should edit custom step', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add custom step
     await page.locator('#addStepBtn').click();
@@ -146,7 +146,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should add options to custom step', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add custom step
     await page.locator('#addStepBtn').click();
@@ -176,7 +176,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should remove options from custom step', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add custom step with options
     await page.locator('#addStepBtn').click();
@@ -199,7 +199,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should delete custom step', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add custom step
     await page.locator('#addStepBtn').click();
@@ -226,7 +226,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should limit custom step options to maximum of 10', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add custom step
     await page.locator('#addStepBtn').click();
@@ -242,7 +242,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should handle step selection and navigation', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add multiple steps
     await page.locator('#addStepBtn').click();
@@ -276,7 +276,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should handle keyboard navigation for step selection', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add custom step
     await page.locator('#addStepBtn').click();
@@ -296,7 +296,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should sanitize step data before saving', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Add custom step
     await page.locator('#addStepBtn').click();
@@ -325,7 +325,7 @@ test.describe('Admin Management', () => {
   });
 
   test('should update configuration preview in real-time', async ({ page }) => {
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     
     // Modify persona settings
     await page.locator('#includeStep2').uncheck();
@@ -346,7 +346,7 @@ test.describe('Admin Management', () => {
 
   test('should handle configuration loading errors gracefully', async ({ page }) => {
     // Simulate corrupted localStorage
-    await page.goto('/admin.html');
+    await page.goto('/pages/admin.html');
     await page.evaluate(() => {
       localStorage.setItem('onboardingAdminConfig', 'invalid json');
     });

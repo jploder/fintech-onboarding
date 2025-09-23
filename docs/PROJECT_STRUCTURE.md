@@ -18,8 +18,7 @@ fintech-onboarding/
 │   ├── 📄 onboarding.html          # Onboarding flow page
 │   ├── 📄 admin.html               # Admin portal page
 │   ├── 📄 working-capital.html     # Working capital analysis page
-│   ├── 📄 demo.html                # Demo page
-│   └── 📄 header-demo.html         # Header demo page
+│   └── (demo pages removed)
 ├── 📁 backend/                      # Backend services
 │   └── 📄 edgar_backend.py         # EDGAR data service
 ├── 📁 scripts/                      # Utility scripts

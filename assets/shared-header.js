@@ -50,6 +50,10 @@ class SharedHeader {
                         <i class="fas fa-calculator"></i>
                         <span>Working Capital</span>
                     </a>
+                    <a href="${basePath}pages/treasury.html" class="nav-link" data-page="treasury.html">
+                        <i class="fas fa-coins"></i>
+                        <span>Treasury</span>
+                    </a>
                     <a href="${basePath}pages/admin.html" class="nav-link" data-page="admin.html">
                         <i class="fas fa-cog"></i>
                         <span>Admin</span>

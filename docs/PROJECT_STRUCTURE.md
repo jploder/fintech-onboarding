@@ -17,6 +17,7 @@ fintech-onboarding/
 ├── 📁 pages/                        # HTML pages
 │   ├── 📄 onboarding.html          # Onboarding flow page
 │   ├── 📄 admin.html               # Admin portal page
+│   ├── 📄 treasury.html           # Treasury & Liquidity Management
 │   ├── 📄 working-capital.html     # Working capital analysis page
 │   └── (demo pages removed)
 ├── 📁 backend/                      # Backend services
@@ -107,6 +108,7 @@ python3 -m http.server 8000
 - **Onboarding:** http://localhost:8000/pages/onboarding.html
 - **Working Capital:** http://localhost:8000/pages/working-capital.html
 - **Admin Portal:** http://localhost:8000/pages/admin.html
+- **Treasury Management:** http://localhost:8000/pages/treasury.html
 
 ## 🧹 **Cleanup Recommendations**
 
